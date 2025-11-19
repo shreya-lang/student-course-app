@@ -1,0 +1,17 @@
+<% layout('layout') %>
+<h3>Available Courses</h3>
+<div class="row">
+  <% courses.forEach(course => { %>
+    <div class="col-md-6">
+      <div class="card mb-3">
+        <div class="card-body">
+          <h5><%= course.title %> <small class="text-muted">(<%= course.code %>)</small></h5>
+          <p><%= course.description || 'No description' %></p>
+          <form method="POST" action="/courses/register/<%= course._id %>">
+            <button class="btn btn-success">Register</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  <% }) %>
+</div>

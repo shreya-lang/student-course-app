@@ -1,0 +1,17 @@
+
+<h3>Welcome, <%= user.fullName %></h3>
+
+<h5 class="mt-4">Registered Courses</h5>
+<ul class="list-group mb-4">
+  <% if (user.registeredCourses && user.registeredCourses.length) { %>
+    <% user.registeredCourses.forEach(c => { %>
+      <li class="list-group-item d-flex justify-content-between">
+        <div><strong><%= c.title %></strong> - <small><%= c.code %></small></div>
+      </li>
+    <% }) %>
+  <% } else { %>
+    <li class="list-group-item">No courses registered yet. <a href="/courses">View courses</a></li>
+  <% } %>
+</ul>
+
+<p><a class="btn btn-primary" href="/courses">Browse Courses</a></p>
